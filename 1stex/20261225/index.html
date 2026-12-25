@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ja" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語授業 復習ガイド（第24回・12/25）｜2色刷り教材版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho:wght@400;700&family=Jost:wght@400;500;700&family=Roboto+Slab:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pink: #e4007f;
+      --pink-dark: #b80066;
+      --pink-light: #f7bfd8;
+      --pink-soft: #fde9f2;
+
+      --ink: #231815;
+      --rule: #3e3a39;
+      --muted: #6b6466;
+
+      --wrong: #3b6e9c;
+      --wrong-bg: #edf4fa;
+      --wrong-border: #b8d2e8;
+
+      --paper: #ffffff;
+      --bg: #faf8f9;
+      --border: #e5dde0;
+
+      --font-gothic: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mincho: "BIZ UDPMincho", "Yu Mincho", Georgia, serif;
+      --font-en: "Roboto Slab", Georgia, serif;
+      --font-num: "Jost", "Zen Kaku Gothic New", sans-serif;
+
+      --base-size: 15.5px;
+      --header-h: 62px;
+    }
+
+    [data-font-size="large"] { --base-size: 17.5px; }
+    [hidden] { display: none !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 22px);
+      background: var(--bg);
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-gothic);
+      font-size: var(--base-size);
+      line-height: 1.82;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    p { margin: 0 0 0.85rem; }
+    ul, ol { margin: 0 0 0.85rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* 上端ピンク斜線ストライプ帯 */
+    .top-stripe {
+      height: 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--pink),
+        var(--pink) 6px,
+        var(--pink-soft) 6px,
+        var(--pink-soft) 12px
+      );
+      border-bottom: 2px solid var(--pink);
+    }
+
+    /* スクロール進捗バー */
+    .reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: var(--progress-w, 0%);
+      background: var(--pink);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: var(--header-h);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--pink);
+      color: var(--paper);
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-title strong { font-size: 1rem; font-weight: 900; letter-spacing: 0.03em; }
+    .brand-title small { font-family: var(--font-num); font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-gothic);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .ctrl-btn.active { background: var(--pink); border-color: var(--pink); color: var(--paper); }
+
+    /* メインコンテナ */
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    /* ヒーロー＆ダッシュボードカード */
+    .hero-sheet {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* 4枚KPIカード（2色刷り風） */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--pink);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-card.ink { border-top-color: var(--ink); }
+    .kpi-card.blue { border-top-color: var(--wrong); background: var(--wrong-bg); }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-family: var(--font-num); font-size: 1.35rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .kpi-val.pink { color: var(--pink); }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+
+    /* コントロール＆設問ジャンプバー */
+    .control-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .part-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-gothic);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .pill-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+    .search-wrap { position: relative; min-width: 210px; flex: 0 1 260px; }
+    .search-input {
+      width: 100%;
+      padding: 6px 12px 6px 32px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-gothic);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--pink); background: var(--paper); }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); }
+
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .jump-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .jump-pill:hover { border-color: var(--pink); color: var(--pink); background: var(--pink-soft); }
+    .jump-pill.priority {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+    .jump-pill.priority:hover { background: var(--pink); color: var(--paper); }
+
+    /* セクション見出し（2色刷り教材風） */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .sec-num {
+      font-family: var(--font-num);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: var(--pink);
+      color: var(--paper);
+    }
+    .sec-num.ink { background: var(--ink); }
+    .sec-title { margin: 0; font-size: 1.22rem; font-weight: 900; letter-spacing: 0.02em; }
+
+    /* 設問カード（.q-card） */
+    .q-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .q-card:hover { border-color: var(--pink-light); }
+    .q-card.starred { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-soft); }
+    .q-card.is-kb-active { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+
+    .q-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .q-badge {
+      font-family: var(--font-num);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .rate-pill {
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .rate-pill.pink { background: var(--pink-soft); border-color: var(--pink-light); color: var(--pink-dark); }
+    .rate-pill.blue { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+    .q-title { margin: 0; font-size: 1.08rem; font-weight: 900; color: var(--ink); }
+
+    .star-btn {
+      flex-shrink: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      font-family: var(--font-gothic);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .star-btn.active { background: var(--pink-soft); border-color: var(--pink); color: var(--pink-dark); }
+
+    /* 英文ボックス（Roboto Slab + BIZ UDPMincho） */
+    .en-box {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border-left: 4px solid var(--pink);
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+    }
+    .en-text {
+      font-family: var(--font-en);
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .ja-mincho {
+      display: block;
+      font-family: var(--font-mincho);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .en-inline {
+      font-family: var(--font-en);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.94em;
+    }
+    .speak-btn {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-gothic);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speak-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .speak-btn.speaking { background: var(--pink); border-color: var(--pink); color: var(--paper); }
+
+    /* 赤シート（2色刷りピンク暗記） */
+    .cloze {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-weight: 700;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border-bottom: 1.5px solid var(--pink);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    body.study-mode .cloze:not(.revealed) {
+      background: var(--pink);
+      color: transparent;
+      border-bottom-color: var(--pink-dark);
+    }
+
+    /* ポイント・注意ボックス */
+    .note-box {
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+      background: var(--pink-soft);
+      border-left: 4px solid var(--pink);
+    }
+    .note-box.wrong-tone {
+      background: var(--wrong-bg);
+      border-left-color: var(--wrong);
+    }
+    .note-box__title { font-weight: 900; margin-bottom: 3px; color: var(--pink-dark); }
+    .note-box.wrong-tone .note-box__title { color: var(--wrong); }
+
+    /* 比較グリッド＆表 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .compare-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+    .compare-box.ok { border-top: 3px solid var(--pink); background: var(--paper); }
+    .compare-box.ng { border-top: 3px solid var(--wrong); background: var(--wrong-bg); }
+    .compare-label { display: block; font-size: 0.8rem; font-weight: 900; margin-bottom: 4px; }
+    .compare-box.ok .compare-label { color: var(--pink-dark); }
+    .compare-box.ng .compare-label { color: var(--wrong); }
+
+    .table-wrap { overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--paper); }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--ink); color: var(--paper); font-weight: 700; white-space: nowrap; }
+    tr.hl-row td { background: var(--pink-soft); }
+
+    /* 2ペイン長文＆リスニング（左sticky本文・右チャンク解説） */
+    .split-reading {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .passage-pane {
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .para-num {
+      display: inline-block;
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-right: 6px;
+    }
+    .passage-en {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin: 10px 0;
+    }
+    .audio-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .audio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+    .speed-group { display: inline-flex; gap: 4px; }
+    .speed-btn {
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active { background: var(--pink); border-color: var(--pink); color: var(--paper); }
+    .audio-native { width: 100%; height: 36px; }
+
+    .trans-details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 8px 12px;
+    }
+    .trans-details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+    .trans-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-mincho);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .chunk-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 8px;
+    }
+    .chunk-en { font-family: var(--font-en); font-weight: 700; font-size: 0.94rem; }
+    .chunk-ja { font-family: var(--font-mincho); font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .link-dot { border-bottom: 2px dotted var(--pink); padding-bottom: 1px; }
+
+    /* キーボード対応4択ミニテスト */
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-en);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--pink); }
+    .choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 4px;
+      background: var(--bg);
+      font-family: var(--font-num);
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+    .choice-btn.is-correct .choice-num { background: var(--pink); color: var(--paper); }
+    .choice-btn.is-wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+    .choice-btn.is-wrong .choice-num { background: var(--wrong); color: var(--paper); }
+    .quiz-exp {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+    .quiz-exp.show { display: block; }
+
+    /* 英単語ドラッグ Weblio辞書ポップアップ */
+    .dict-popup {
+      position: fixed;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(35, 24, 21, 0.25);
+    }
+    .dict-popup:hover { background: var(--pink); color: var(--paper); }
+
+    .hidden-by-filter { display: none !important; }
+    .empty-state {
+      display: none; text-align: center; padding: 36px 20px;
+      background: var(--paper); border: 1.5px dashed var(--border); border-radius: 10px; color: var(--muted);
+    }
+    .site-footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      border-top: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .split-reading { grid-template-columns: 1fr; }
+      .passage-pane { position: static; }
+    }
+    @media (max-width: 560px) {
+      .page-wrap { padding: 14px 12px 56px; }
+      .hero-sheet, .q-card { padding: 14px 14px; }
+      .en-box { flex-direction: column; }
+    }
+    @media print {
+      .no-print, .site-header, .control-panel, .reading-progress, .speak-btn, .star-btn, .audio-bar, .dict-popup { display: none !important; }
+      body { background: #ffffff; font-size: 10pt; }
+      .page-wrap { max-width: 100%; padding: 0; }
+      .split-reading { display: block; }
+      .passage-pane { position: static; margin-bottom: 12px; }
+      .q-card { break-inside: avoid; border: 1px solid #3e3a39; }
+      body.study-mode .cloze:not(.revealed) { color: var(--pink-dark); background: var(--pink-soft); }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="top-stripe" aria-hidden="true"></div>
+
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">英</span>
+        <span class="brand-title">
+          <strong>英語授業 復習ガイド（第24回）</strong>
+          <small>2026.12.25 · 2-COLOR STUDY EDITION</small>
+        </span>
+      </a>
+      <div class="header-controls">
+        <button class="ctrl-btn" id="studyModeBtn" type="button">🟥 暗記シート</button>
+        <button class="ctrl-btn" id="starFilterBtn" type="button">★ 要復習のみ</button>
+        <button class="ctrl-btn" id="fontSizeBtn" type="button">Aa 文字大</button>
+        <button class="ctrl-btn" id="printBtn" type="button">🖨 印刷</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- ヒーロー＆クラス成績サマリー -->
+    <section class="hero-sheet">
+      <span class="hero-kicker">LESSON REVIEW &amp; TEST ANALYSIS · 2026.12.25</span>
+      <h1 class="hero-title">第24回 文法・語法演習 ＆ リスニング・英作文 復習ガイド</h1>
+      <p class="hero-desc">
+        読み込める・読み直せる2色刷り教材スタイルです。<strong>英文中の知らない単語はドラッグ選択するだけで Weblio 辞書検索</strong>ができます。上の「🟥 暗記シート」や「★ 要復習」、末尾のキーボード対応ミニテストを使って1月進研模試を仕上げよう！
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">第24回 クラス平均点</div>
+          <div class="kpi-val pink">13.69 / 21</div>
+          <div class="kpi-sub">得点率 65.2%（前回比 +2.14点！）</div>
+        </div>
+        <div class="kpi-card ink">
+          <div class="kpi-label">最高点・高定着</div>
+          <div class="kpi-val">21 / 21 満点</div>
+          <div class="kpi-sub">so〜that 93.8%・不可算 87.5%</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">最難関（要リベンジ）</div>
+          <div class="kpi-val">18.8%</div>
+          <div class="kpi-sub">問26 pick him up（代名詞語順）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">次回 1/14 目標</div>
+          <div class="kpi-val">ワースト5克服</div>
+          <div class="kpi-sub">ピンクのジャンプボタンから確認</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- コントロールパネル＆設問ジャンプバー -->
+    <section class="control-panel no-print" aria-label="表示切替と設問ジャンプ">
+      <div class="panel-row">
+        <div class="part-pills" role="tablist">
+          <button class="pill-btn active" data-part="all" type="button">すべて表示</button>
+          <button class="pill-btn" data-part="part1" type="button">第1部：第24回テスト</button>
+          <button class="pill-btn" data-part="column" type="button">特別コラム：受動態</button>
+          <button class="pill-btn" data-part="part2" type="button">第2部：英作・音読・大問3</button>
+          <button class="pill-btn" data-part="quiz" type="button">ミニ確認テスト</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" class="search-input" id="searchInput" placeholder="語句・単元を検索 (例: agree, 受動態)" />
+        </div>
+      </div>
+      <div class="jump-bar">
+        <span class="jump-label">設問ジャンプ（ピンク＝優先復習）：</span>
+        <a class="jump-pill priority" href="#q26">問26 (18.8%)</a>
+        <a class="jump-pill priority" href="#q37">問37 (37.5%)</a>
+        <a class="jump-pill priority" href="#q11">問11 (43.8%)</a>
+        <a class="jump-pill priority" href="#q13-31">問13/31 (50%)</a>
+        <a class="jump-pill priority" href="#q33">問33 (50%)</a>
+        <a class="jump-pill" href="#q16-17">問16/17</a>
+        <a class="jump-pill" href="#q27">問27</a>
+        <a class="jump-pill" href="#q-others">その他一覧</a>
+        <a class="jump-pill" href="#col-passive">受動態コラム</a>
+        <a class="jump-pill" href="#p2-listening">リスニング</a>
+        <a class="jump-pill" href="#p2-q3">大問3</a>
+        <a class="jump-pill" href="#p2-writing">英作文</a>
+        <a class="jump-pill priority" href="#mini-quiz">4択テスト</a>
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">該当する項目が見つかりません。検索語や「要復習のみ」フィルタを解除してください。</div>
+
+    <!-- ==================== PART 1 ==================== -->
+    <div class="sec-head" data-part="part1">
+      <span class="sec-num">PART 1</span>
+      <h2 class="sec-title">第24回 文法・語法演習（クラス正答率つき徹底解説）</h2>
+    </div>
+
+    <article class="q-card" id="q26" data-part="part1" data-id="c-26">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問26 整序</span>
+          <span class="rate-pill pink">正答率 18.8%・最難関</span>
+          <h3 class="q-title">群動詞（動詞＋副詞）と「代名詞」の位置ルール</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <p>正解語順：<span class="cloze">4, 6, 2, 5, 3, 1</span> — 今回もっとも正答率が低く、5名が <span class="en-inline" lang="en">pick up him</span>、5名が <span class="en-inline" lang="en">told me pick up to him</span> とミスしていました。</p>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          My father told me to <span class="cloze">pick him up</span> at the station.
+          <span class="ja-mincho">父は私に、駅まで迎えに来てくれるように頼んだ。</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="My father told me to pick him up at the station.">🔊 読上げ</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box ok">
+          <span class="compare-label">◎ 動詞＋副詞：代名詞は「必ず真ん中！」</span>
+          <p class="en-text" style="font-size:0.95rem;margin:0;" lang="en">
+            ○ <span class="cloze">pick him up</span> / <span class="cloze">call her back</span> / <span class="cloze">wake me up</span><br>
+            ○ pick up my father / pick Jack up <span style="font-family:var(--font-gothic);font-size:0.8rem;font-weight:500;">（具体名詞は両方OK）</span>
+          </p>
+        </div>
+        <div class="compare-box ng">
+          <span class="compare-label">✕ 注意：「動詞＋前置詞」は真ん中にはさまない！</span>
+          <p class="en-text" style="font-size:0.95rem;margin:0;" lang="en">
+            ○ <span class="cloze">look at it</span> / <span class="cloze">listen to him</span> / <span class="cloze">wait for her</span><br>
+            × pick up him / × look it at
+          </p>
+        </div>
+      </div>
+      <div class="note-box">
+        <div class="note-box__title">副詞と前置詞の見分け方（相方がいるかどうか！）</div>
+        ・<strong>副詞</strong>＝後ろに相方（名詞）がなくても意味が通じる語 → 代名詞は真ん中にはさむ！<br>
+        ・<strong>前置詞</strong>＝後ろに相方（名詞）がないと意味が通じない語 → 相方（代名詞）を<strong>必ず後ろ</strong>に置く！
+      </div>
+    </article>
+
+    <article class="q-card" id="q37" data-part="part1" data-id="c-37">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問37 整序</span>
+          <span class="rate-pill pink">正答率 37.5%・ワースト2</span>
+          <h3 class="q-title">take turns -ing（順番に〜する）の語順</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <p>正解語順：<span class="cloze">4, 1, 3, 2, 5</span> — <span class="en-inline" lang="en">take</span> と <span class="en-inline" lang="en">turns</span> を離して並べる誤答が多発しました。<strong><span class="en-inline" lang="en">take turns</span> は1セットで絶対に切り離さない！</strong></p>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          We <span class="cloze">take turns cleaning the room</span> every Friday.
+          <span class="ja-mincho">私たちは毎週金曜日に順番にその部屋を掃除します。</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="We take turns cleaning the room every Friday.">🔊 読上げ</button>
+      </div>
+    </article>
+
+    <article class="q-card" id="q11" data-part="part1" data-id="c-11">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問11</span>
+          <span class="rate-pill pink">正答率 43.8%（前回9.1%からUP）</span>
+          <h3 class="q-title">agree の後ろの前置詞（with / to / on）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <p>今回も <strong><span class="en-inline" lang="en">her</span> だけ見て ① <span class="en-inline" lang="en">with</span> を選んだ人が4名、② <span class="en-inline" lang="en">on</span> が4名</strong>。<span class="en-inline" lang="en">her</span> の後ろの名詞 <span class="en-inline" lang="en">suggestion</span>（提案）まで読み切って、正解は <span class="cloze">4. to</span> です！</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>表現</th><th>後ろに来る名詞</th><th>例文・ニュアンス</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cloze">agree with</span></td><td>人・意見</td><td lang="en">agree with him / her opinion</td></tr>
+            <tr class="hl-row"><td><span class="cloze">agree to</span></td><td>提案・申し出・案</td><td lang="en">agree to her suggestion / offer</td></tr>
+            <tr><td><span class="cloze">agree on</span></td><td>日付・合意事項</td><td>話し合って結論・日付で合意に達したとき</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="q-card" id="q13-31" data-part="part1" data-id="c-13-31">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問13 &amp; 問31</span>
+          <span class="rate-pill pink">問13: 50.0% / 問31: 81.2%</span>
+          <h3 class="q-title">関係代名詞 which vs 関係副詞 where（完全文か不完全文か）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <p>問13は前回9.1%→今回50.0%へ急伸！まだ7名が ① <span class="en-inline" lang="en">where</span> を選んでいるので、<strong>後ろの文に欠けがあるか</strong>を必ず確認しよう。</p>
+      <div class="compare-grid">
+        <div class="compare-box ok">
+          <span class="compare-label">問13：不完全文（visitの目的語抜け）→ <span class="cloze">which</span></span>
+          <p class="en-text" style="font-size:0.94rem;margin:4px 0;" lang="en">Kyoto is the city <span class="cloze">which</span> my grandparents visited last autumn.</p>
+          <p class="ja-mincho" style="margin:0;">visit は他動詞なのに後ろに目的語がない → 関係代名詞 which！</p>
+        </div>
+        <div class="compare-box ok" style="border-top-color:var(--ink);">
+          <span class="compare-label" style="color:var(--ink);">問31：完全文（S+V+O完備）→ <span class="cloze">where</span></span>
+          <p class="en-text" style="font-size:0.94rem;margin:4px 0;" lang="en">This is the cafe <span class="cloze">where</span> I bought this delicious coffee yesterday.</p>
+          <p class="ja-mincho" style="margin:0;">S+V+O がすべて揃った完全文 → 関係副詞 where！</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="q-card" id="q33" data-part="part1" data-id="c-33">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問33</span>
+          <span class="rate-pill pink">正答率 50.0%（for誤答 6名）</span>
+          <h3 class="q-title">時の前置詞 in（今から〜後に）vs for vs within</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          The bus will arrive <span class="cloze">in ten minutes</span>.
+          <span class="ja-mincho">バスは（今から）10分後に到着します。</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="The bus will arrive in ten minutes.">🔊 読上げ</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>前置詞</th><th>意味</th><th>使い分け</th></tr></thead>
+          <tbody>
+            <tr class="hl-row"><td><span class="cloze">in + 時間</span></td><td>（今から）〜後に</td><td>未来の出発・到着時点（will arrive in 10 minutes）</td></tr>
+            <tr><td><span class="cloze">for + 時間</span></td><td>〜の間（ずっと）</td><td>動作が続く長さ（waited for 10 minutes）</td></tr>
+            <tr><td><span class="cloze">within + 時間</span></td><td>〜以内に（期限）</td><td>締め切り・期限（finish it within 10 minutes）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="q-card" id="q16-17" data-part="part1" data-id="c-16-17">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問16 &amp; 問17</span>
+          <span class="rate-pill">問16: 56.2% / 問17: 68.8%</span>
+          <h3 class="q-title">what matters most to us ／ chair to sit on in the park</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          16. In our club, <span class="cloze">what matters most to us</span> is helping each other.<br>
+          17. I looked for a <span class="cloze">chair to sit on in</span> the park.
+          <span class="ja-mincho">16. 語順 4-2-1-5-3 ／ 17. 語順 2-5-3-4-1（to sit on / in the park と塊で切る！）</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="In our club, what matters most to us is helping each other. I looked for a chair to sit on in the park.">🔊 読上げ</button>
+      </div>
+    </article>
+
+    <article class="q-card" id="q27" data-part="part1" data-id="c-27">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">問27 整序</span>
+          <span class="rate-pill">正答率 68.8%</span>
+          <h3 class="q-title">stop O from -ing（Oが〜するのを妨げる）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          The heavy rain <span class="cloze">stopped us from playing tennis</span> yesterday.
+          <span class="ja-mincho">直訳：「激しい雨が私たちをテニスすることを止めさせた」→ 激しい雨のせいでテニスができなかった。（語順 2-5-4-1-3）</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="The heavy rain stopped us from playing tennis yesterday.">🔊 読上げ</button>
+      </div>
+    </article>
+
+    <article class="q-card" id="q-others" data-part="part1" data-id="c-others">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">総まとめ</span>
+          <h3 class="q-title">その他の設問（正答率つき一覧）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>番号</th><th>正答率</th><th>正解</th><th>ポイント</th></tr></thead>
+          <tbody>
+            <tr><td><strong>問12</strong></td><td>68.8%</td><td><span class="cloze">2</span></td><td><span class="en-inline" lang="en">had better not eat</span>（to は入れない！not to eat 誤答4名）</td></tr>
+            <tr><td><strong>問14</strong></td><td>75.0%</td><td><span class="cloze">1</span></td><td><span class="en-inline" lang="en">There used to be ...</span>（かつて〜があった。was used to 誤答4名）</td></tr>
+            <tr><td><strong>問15</strong></td><td>62.5%</td><td><span class="cloze">4</span></td><td><span class="en-inline" lang="en">worked ... before she moved to Osaka</span>（過去の区切り→単純過去形）</td></tr>
+            <tr><td><strong>問21</strong></td><td>81.2%</td><td><span class="cloze">2</span></td><td><span class="en-inline" lang="en">got used to living</span>（前置詞 to＋<strong>-ing</strong>）</td></tr>
+            <tr><td><strong>問22</strong></td><td>62.5%</td><td><span class="cloze">3</span></td><td><span class="en-inline" lang="en">is being repaired</span>（今まさに修理中：進行形の受動態）</td></tr>
+            <tr><td><strong>問23</strong></td><td>87.5%</td><td><span class="cloze">1</span></td><td><span class="en-inline" lang="en">information</span> は不可算名詞（a や s を付けない）</td></tr>
+            <tr><td><strong>問24</strong></td><td>81.2%</td><td><span class="cloze">4</span></td><td><span class="en-inline" lang="en">Seen from the top of the hill, ...</span>（過去分詞構文）</td></tr>
+            <tr><td><strong>問25</strong></td><td>56.2%</td><td><span class="cloze">2</span></td><td><span class="en-inline" lang="en">, which</span> made his parents happy（カンマ直後に that / what は不可）</td></tr>
+            <tr><td><strong>問32</strong></td><td>62.5%</td><td><span class="cloze">1</span></td><td><span class="en-inline" lang="en">Hurry up, or ...</span>（さもないと。and 誤答5名に注意）</td></tr>
+            <tr><td><strong>問34</strong></td><td>75.0%</td><td><span class="cloze">2</span></td><td><span class="en-inline" lang="en">remind me of ...</span>（AにBを思い出させる）</td></tr>
+            <tr class="hl-row"><td><strong>問35</strong></td><td>93.8%</td><td><span class="cloze">1</span></td><td><span class="en-inline" lang="en">Mika was so tired that ...</span>（so を隠して確認！クラス最高正答率）</td></tr>
+            <tr><td><strong>問36</strong></td><td>87.5%</td><td><span class="cloze">4,5,3,1,2</span></td><td><span class="en-inline" lang="en">It was Ken that broke ...</span>（強調構文）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- ==================== 特別コラム ==================== -->
+    <div class="sec-head" data-part="column">
+      <span class="sec-num ink">COLUMN</span>
+      <h2 class="sec-title">質問から生まれた整理：過去形 vs 完了形 vs 受動態</h2>
+    </div>
+
+    <article class="q-card" id="col-passive" data-part="column" data-id="c-passive">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge" style="background:var(--pink);">形と矢印で一発判定</span>
+          <h3 class="q-title">過去分詞＝「〜された（〜済み）」＆ 動作の矢印（S→O vs S←）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <p>日本語の「〜してある／〜している」のように、完了と受け身は近い意味に感じやすいものです。全文を訳さなくても、<strong>①直前の be / have</strong> と <strong>②動作の矢印（目的語 O があるか）</strong> で一発で見分けられます！</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文法名</th><th>形（直前を見る！）</th><th>矢印＆コアイメージ</th><th>例文</th></tr></thead>
+          <tbody>
+            <tr><td><strong>現在・過去形</strong></td><td>動詞が<strong>単独</strong></td><td><strong>S → O</strong>（〜する／〜した）</td><td lang="en">He <span class="cloze">repaired</span> the bridge.</td></tr>
+            <tr><td><strong>現在・過去完了形</strong></td><td><strong>have / has / had</strong>＋過去分詞</td><td><strong>S → O</strong>（〜済みの状態を持っている）</td><td lang="en">He <span class="cloze">has repaired</span> the bridge.</td></tr>
+            <tr class="hl-row"><td><strong>受動態（受け身）</strong></td><td><strong>be 動詞</strong>＋過去分詞</td><td><strong>S ←</strong>（Sは〜された状態・〜済みだ）</td><td lang="en">The bridge <span class="cloze">is (being) repaired</span>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          1. I <span class="cloze">have finished</span> my homework. ↔ My homework <span class="cloze">is finished</span>.<br>
+          2. He <span class="cloze">has broken</span> the window. ↔ The window <span class="cloze">is broken</span>.<br>
+          3. He <span class="cloze">has repaired</span> the bridge. ↔ The bridge <span class="cloze">is repaired</span>.
+          <span class="ja-mincho">声に出してつぶやこう！左＝完了（S → O：〜済みの状態を持っている）／右＝受動態（S ←：Sは〜済みだ）</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="I have finished my homework. My homework is finished. He has broken the window. The window is broken. He has repaired the bridge. The bridge is repaired.">🔊 3ペア読上げ</button>
+      </div>
+    </article>
+
+    <!-- ==================== PART 2 ==================== -->
+    <div class="sec-head" data-part="part2">
+      <span class="sec-num">PART 2</span>
+      <h2 class="sec-title">英作文フィードバック・リスニング（2ペイン）・2023年度大問3</h2>
+    </div>
+
+    <article class="q-card" id="p2-fb" data-part="part2" data-id="c-fb">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">英作文の極意</span>
+          <h3 class="q-title">英語は「カラオケ」＆「主語と述語」を横に並べて確認！</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="note-box">
+        <div class="note-box__title">🎤 コツ①：カラオケのように正しい音をそのままコピー！</div>
+        × <span class="en-inline" lang="en">go to shopping</span>（7名がミス！）のような基本表現は、<strong><span class="en-inline" lang="en">go shopping / go fishing</span></strong> と口ずさんでリズムごと覚えてしまおう！
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box ng">
+          <span class="compare-label">✕ 主語と動詞のミスマッチ</span>
+          <p class="en-text" style="font-size:0.95rem;margin:0 0 4px;" lang="en">I am easy to go shopping.</p>
+          <p style="font-size:0.86rem;margin:0;">英語は前から意味が確定する。<span class="en-inline" lang="en">I am easy.</span> で「私は軽い人間だ」という意味に！</p>
+        </div>
+        <div class="compare-box ok">
+          <span class="compare-label">◎ 正しい主語（出来事は It で受ける）</span>
+          <p class="en-text" style="font-size:0.95rem;margin:0 0 4px;" lang="en"><span class="cloze">It is easy to go shopping.</span></p>
+          <p style="font-size:0.86rem;margin:0;">日本語の小論文でも、主語と述語を横に並べてズレを確認する癖が活きます。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2ペイン長文＆本番音声リスニング -->
+    <section id="p2-listening" data-part="part2" style="margin-bottom:16px;">
+      <div class="split-reading">
+        <div class="passage-pane">
+          <div class="q-card__meta" style="margin-bottom:8px;">
+            <span class="q-badge" style="background:var(--pink);">リスニング＆音読</span>
+            <h3 class="q-title" lang="en">Trends in advertising</h3>
+          </div>
+          <div class="audio-bar no-print">
+            <div class="audio-head">
+              <span>🎧 授業本番音声（再生速度切替可）</span>
+              <div class="speed-group" role="group" aria-label="再生速度">
+                <button type="button" class="speed-btn" data-speed="0.8">0.8x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.2">1.2x</button>
+              </div>
+            </div>
+            <audio id="lessonAudio" class="audio-native" controls preload="metadata">
+              <source src="trends_in_advertising.wav" type="audio/wav" />
+            </audio>
+          </div>
+          <p class="passage-en" lang="en">
+            <span class="para-num">¶1</span>For many companies, advertising is very important for selling products. These companies are always looking for new ways to introduce products to consumers. Now, some companies have become interested in data about what people look at online. By analyzing such data, these companies are able to find new customers for their products. This method will likely become more common in the future.
+          </p>
+          <details class="trans-details">
+            <summary>全文和訳とタイトルを表示（ネタバレ防止・タップで開閉）</summary>
+            <div class="trans-body">
+              <strong>【広告のトレンド】</strong><br>
+              多くの企業にとって、広告は商品を売るために非常に重要である。これらの企業は、消費者に商品を紹介する新しい方法を常に探している。現在、人々がオンラインで何を見ているかというデータに興味を持つ企業もある。そのようなデータを分析することで、企業は自社商品の新しい顧客を見つけることができる。この手法は今後さらに一般的になる可能性が高い。
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <div class="note-box" style="margin-top:0;">
+            <div class="note-box__title">🎧 音読＆聞き取りのコツ（点線＝音が繋がる場所）</div>
+            ①まずは<strong>大枠</strong>をつかむ ②<strong><span class="en-inline" lang="en">data</span></strong> はアメリカ英語で「ダーラ」と聞こえることも ③be動詞・for・to は弱く短く、単語をドラッグすると辞書検索もできます！
+          </div>
+          <div class="chunk-card"><div class="chunk-en" lang="en"><span class="link-dot">Trends in</span> advertising.</div><div class="chunk-ja">広告のトレンド（動向）</div></div>
+          <div class="chunk-card"><div class="chunk-en" lang="en">For many companies, advertising is very important / for selling products.</div><div class="chunk-ja">多くの企業にとって、広告は商品を売るために非常に重要だ。</div></div>
+          <div class="chunk-card"><div class="chunk-en" lang="en">These <span class="link-dot">companies are</span> always <span class="link-dot">looking for</span> new ways / to introduce products to consumers.</div><div class="chunk-ja">消費者に商品を紹介する新しい方法を常に探している。</div></div>
+          <div class="chunk-card"><div class="chunk-en" lang="en">Now, some companies have become <span class="link-dot">interested in</span> data / about <span class="cloze">what people look at</span> online.</div><div class="chunk-ja">人々がオンラインで何を見ているかというデータに興味を持った企業もある。</div></div>
+          <div class="chunk-card"><div class="chunk-en" lang="en">By analyzing such data, / these <span class="link-dot">companies are able to</span> find new customers for their products.</div><div class="chunk-ja">データを分析することで、自社商品の新しい顧客を見つけられる。</div></div>
+          <div class="chunk-card"><div class="chunk-en" lang="en">This <span class="cloze">method</span> will likely become more <span class="cloze">common</span> in the future.</div><div class="chunk-ja">この手法は今後さらに一般的になる可能性が高い。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2023年度 大問3 A & B -->
+    <article class="q-card" id="p2-q3" data-part="part2" data-id="c-q3">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">2023年度 大問3</span>
+          <h3 class="q-title">文法 A（1, 2, 2, 2, 2）＆ 並べ替え B（2問）</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <ul>
+        <li><strong>A-1 (1)：</strong><span class="en-inline" lang="en">dinner is made <span class="cloze">for us</span> by my sister.</span>（<span class="en-inline" lang="en">make 物 for 人</span> を受動態にしても <span class="en-inline" lang="en">for us</span> が残る）</li>
+        <li><strong>A-2 (2)：</strong>過去分詞構文（第1部の問24 <span class="en-inline" lang="en">Seen from...</span> と同じ型）</li>
+        <li><strong>A-3 (2)：</strong><span class="en-inline" lang="en">got really angry at <span class="cloze">him talking</span></span>（前置詞 <span class="en-inline" lang="en">at</span>＋動名詞＋意味上の主語 <span class="en-inline" lang="en">him</span>）</li>
+        <li><strong>A-4 (2)：</strong><span class="en-inline" lang="en"><span class="cloze">Not both</span> of them.</span>（2人は <span class="en-inline" lang="en">both</span>、3人以上は <span class="en-inline" lang="en">all</span>。Not＋全体語＝部分否定）</li>
+        <li><strong>A-5 (2)：</strong><span class="en-inline" lang="en">If it <span class="cloze">snows</span> heavily tomorrow</span> — <strong>if の中は4段階が1つずつ左へズレる！</strong>（未来 <span class="en-inline" lang="en">will</span> → 現在形 → 過去形 → <span class="en-inline" lang="en">had done</span>）</li>
+      </ul>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          B-1. You'd better think about <span class="cloze">how much it will cost</span>.<br>
+          B-2. I <span class="cloze">have my son do</span> the dishes <span class="cloze">every other day</span>.
+          <span class="ja-mincho">B-1：間接疑問文（WH＋S＋V） ／ B-2：have O 原形（〜してもらう）＋ every other day（other＝大昔のsecond → 2日に1回・1日おきに）</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="You had better think about how much it will cost. I have my son do the dishes every other day.">🔊 読上げ</button>
+      </div>
+    </article>
+
+    <!-- 英作文演習 A -->
+    <article class="q-card" id="p2-writing" data-part="part2" data-id="c-writing">
+      <div class="q-card__head">
+        <div class="q-card__meta">
+          <span class="q-badge">英作文演習 A</span>
+          <h3 class="q-title">難しく考えすぎない！「超シンプル」英作文モデル</h3>
+        </div>
+        <button class="star-btn" type="button">☆ 要復習</button>
+      </div>
+      <div class="en-box">
+        <div class="en-text" lang="en">
+          1. Last week, I <span class="cloze">noticed</span> (that) there was a new building <span class="cloze">along the route I usually take</span>.<br>
+          2. I <span class="cloze">couldn't remember</span> what was there before. / what <span class="cloze">used to be there</span>.
+          <span class="ja-mincho">1. 気がついた＝noticed / saw / realized / spotted（a new building だけでもOK！）<br>2. 過去の不可能は couldn't（don't と混同注意！）／ used to be なら before 不要</span>
+        </div>
+        <button class="speak-btn" type="button" data-speak="Last week, I noticed that there was a new building along the route I usually take. I couldn't remember what used to be there.">🔊 読上げ</button>
+      </div>
+    </article>
+
+    <!-- ==================== キーボード対応 ミニ確認テスト ==================== -->
+    <div class="sec-head" data-part="quiz">
+      <span class="sec-num" style="background:var(--pink);">CHECK QUIZ</span>
+      <h2 class="sec-title">今回のワースト4 リベンジ確認テスト（1〜4キー＆↑↓キー対応！）</h2>
+    </div>
+
+    <div id="mini-quiz" data-part="quiz">
+      <article class="q-card quiz-card" data-part="quiz" data-id="qz-1" data-ans="1" data-full="My brother asked me to wake him up at six." data-exp="◎ 正解！動詞＋副詞（wake up）で代名詞 him は必ず真ん中にはさみます。">
+        <div class="q-card__head">
+          <div class="q-card__meta">
+            <span class="q-badge">Q1</span>
+            <span class="rate-pill" data-status>未解答</span>
+            <h3 class="q-title" lang="en">My brother asked me to ( &nbsp;&nbsp;&nbsp;&nbsp; ) at six.</h3>
+          </div>
+          <button class="speak-btn" type="button" data-speak-after disabled>🔊 読上げ</button>
+        </div>
+        <div class="quiz-choices">
+          <button type="button" class="choice-btn" data-opt="0" lang="en"><span class="choice-num">1</span>wake up him</button>
+          <button type="button" class="choice-btn" data-opt="1" lang="en"><span class="choice-num">2</span>wake him up</button>
+          <button type="button" class="choice-btn" data-opt="2" lang="en"><span class="choice-num">3</span>him wake up</button>
+          <button type="button" class="choice-btn" data-opt="3" lang="en"><span class="choice-num">4</span>up wake him</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </article>
+
+      <article class="q-card quiz-card" data-part="quiz" data-id="qz-2" data-ans="0" data-full="My sister and I take turns washing the dishes after dinner." data-exp="◎ 正解！「順番に〜する」は take turns を離さず後ろに -ing を続けます。">
+        <div class="q-card__head">
+          <div class="q-card__meta">
+            <span class="q-badge">Q2</span>
+            <span class="rate-pill" data-status>未解答</span>
+            <h3 class="q-title" lang="en">My sister and I ( &nbsp;&nbsp;&nbsp;&nbsp; ) the dishes after dinner.</h3>
+          </div>
+          <button class="speak-btn" type="button" data-speak-after disabled>🔊 読上げ</button>
+        </div>
+        <div class="quiz-choices">
+          <button type="button" class="choice-btn" data-opt="0" lang="en"><span class="choice-num">1</span>take turns washing</button>
+          <button type="button" class="choice-btn" data-opt="1" lang="en"><span class="choice-num">2</span>turns take washing</button>
+          <button type="button" class="choice-btn" data-opt="2" lang="en"><span class="choice-num">3</span>take washing turns</button>
+          <button type="button" class="choice-btn" data-opt="3" lang="en"><span class="choice-num">4</span>take turn to wash</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </article>
+
+      <article class="q-card quiz-card" data-part="quiz" data-id="qz-3" data-ans="2" data-full="After a long discussion, everyone agreed to her plan." data-exp="◎ 正解！後ろが her plan（提案・計画案）なので agree to です。her だけ見て with にしない！">
+        <div class="q-card__head">
+          <div class="q-card__meta">
+            <span class="q-badge">Q3</span>
+            <span class="rate-pill" data-status>未解答</span>
+            <h3 class="q-title" lang="en">After a long discussion, everyone agreed ( &nbsp;&nbsp;&nbsp;&nbsp; ) her plan.</h3>
+          </div>
+          <button class="speak-btn" type="button" data-speak-after disabled>🔊 読上げ</button>
+        </div>
+        <div class="quiz-choices">
+          <button type="button" class="choice-btn" data-opt="0" lang="en"><span class="choice-num">1</span>with</button>
+          <button type="button" class="choice-btn" data-opt="1" lang="en"><span class="choice-num">2</span>at</button>
+          <button type="button" class="choice-btn" data-opt="2" lang="en"><span class="choice-num">3</span>to</button>
+          <button type="button" class="choice-btn" data-opt="3" lang="en"><span class="choice-num">4</span>for</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </article>
+
+      <article class="q-card quiz-card" data-part="quiz" data-id="qz-4" data-ans="1" data-full="Don't worry. The train will leave in five minutes." data-exp="◎ 正解！未来の時点（今から5分後に）を表すのは in five minutes です。">
+        <div class="q-card__head">
+          <div class="q-card__meta">
+            <span class="q-badge">Q4</span>
+            <span class="rate-pill" data-status>未解答</span>
+            <h3 class="q-title" lang="en">Don't worry. The train will leave ( &nbsp;&nbsp;&nbsp;&nbsp; ) five minutes.</h3>
+          </div>
+          <button class="speak-btn" type="button" data-speak-after disabled>🔊 読上げ</button>
+        </div>
+        <div class="quiz-choices">
+          <button type="button" class="choice-btn" data-opt="0" lang="en"><span class="choice-num">1</span>for</button>
+          <button type="button" class="choice-btn" data-opt="1" lang="en"><span class="choice-num">2</span>in</button>
+          <button type="button" class="choice-btn" data-opt="2" lang="en"><span class="choice-num">3</span>during</button>
+          <button type="button" class="choice-btn" data-opt="3" lang="en"><span class="choice-num">4</span>until</button>
+        </div>
+        <div class="quiz-exp"></div>
+      </article>
+    </div>
+  </main>
+
+  <a id="dictPopup" class="dict-popup no-print" target="_blank" rel="noopener noreferrer">📖 Weblio で検索 ↗</a>
+
+  <footer class="site-footer">
+    英語授業 復習ガイド（第24回・2026.12.25）— 英単語をドラッグすると Weblio 辞書が開きます ／ そのままA4印刷もOK！
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+
+      // 1. Progress bar
+      const bar = document.getElementById('readingProgress');
+      const updateBar = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const p = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        bar.style.setProperty('--progress-w', p.toFixed(1) + '%');
+      };
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+
+      // 2. Font size & Print
+      const fontBtn = document.getElementById('fontSizeBtn');
+      const applySize = (s) => {
+        htmlEl.setAttribute('data-font-size', s);
+        fontBtn.classList.toggle('active', s === 'large');
+        localStorage.setItem('eng-2color-size', s);
+      };
+      applySize(localStorage.getItem('eng-2color-size') || 'normal');
+      fontBtn.addEventListener('click', () => applySize(htmlEl.getAttribute('data-font-size') === 'large' ? 'normal' : 'large'));
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // 3. Red-sheet study mode
+      const studyBtn = document.getElementById('studyModeBtn');
+      const clozes = document.querySelectorAll('.cloze');
+      studyBtn.addEventListener('click', () => {
+        const on = bodyEl.classList.toggle('study-mode');
+        studyBtn.classList.toggle('active', on);
+        clozes.forEach(c => c.classList.remove('revealed'));
+      });
+      clozes.forEach(c => c.addEventListener('click', () => {
+        if (bodyEl.classList.contains('study-mode')) c.classList.toggle('revealed');
+      }));
+
+      // 4. Star bookmarks & filtering
+      const cards = document.querySelectorAll('.q-card');
+      const listeningSec = document.getElementById('p2-listening');
+      const secHeads = document.querySelectorAll('.sec-head');
+      const starFilterBtn = document.getElementById('starFilterBtn');
+      let starred = JSON.parse(localStorage.getItem('eng-2color-stars-1225') || '[]');
+      let starOnly = false;
+      let activePart = 'all';
+
+      cards.forEach(card => {
+        const id = card.getAttribute('data-id');
+        const btn = card.querySelector('.star-btn');
+        if (!id || !btn) return;
+        if (starred.includes(id)) {
+          card.classList.add('starred'); btn.classList.add('active'); btn.textContent = '★ 要復習';
+        }
+        btn.addEventListener('click', () => {
+          const on = card.classList.toggle('starred');
+          btn.classList.toggle('active', on);
+          btn.textContent = on ? '★ 要復習' : '☆ 要復習';
+          starred = on ? [...new Set([...starred, id])] : starred.filter(x => x !== id);
+          localStorage.setItem('eng-2color-stars-1225', JSON.stringify(starred));
+          applyFilters();
+        });
+      });
+
+      starFilterBtn.addEventListener('click', () => {
+        starOnly = !starOnly;
+        starFilterBtn.classList.toggle('active', starOnly);
+        applyFilters();
+      });
+
+      const partBtns = document.querySelectorAll('.pill-btn');
+      const searchInput = document.getElementById('searchInput');
+      const emptyState = document.getElementById('emptyState');
+
+      partBtns.forEach(btn => btn.addEventListener('click', () => {
+        partBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePart = btn.getAttribute('data-part');
+        applyFilters();
+      }));
+      searchInput.addEventListener('input', applyFilters);
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let vis = 0;
+        cards.forEach(card => {
+          const p = card.getAttribute('data-part');
+          const show = (activePart === 'all' || p === activePart)
+            && (!starOnly || card.classList.contains('starred'))
+            && (!q || card.textContent.toLowerCase().includes(q));
+          card.classList.toggle('hidden-by-filter', !show);
+          if (show) vis++;
+        });
+        const showListen = (activePart === 'all' || activePart === 'part2') && !starOnly && (!q || listeningSec.textContent.toLowerCase().includes(q));
+        listeningSec.classList.toggle('hidden-by-filter', !showListen);
+        if (showListen) vis++;
+
+        secHeads.forEach(h => {
+          const p = h.getAttribute('data-part');
+          const any = Array.from(cards).some(c => c.getAttribute('data-part') === p && !c.classList.contains('hidden-by-filter'))
+            || (p === 'part2' && showListen);
+          h.classList.toggle('hidden-by-filter', !any);
+        });
+        emptyState.style.display = vis === 0 ? 'block' : 'none';
+      }
+
+      document.querySelectorAll('.jump-pill').forEach(link => link.addEventListener('click', () => {
+        activePart = 'all'; starOnly = false; searchInput.value = '';
+        starFilterBtn.classList.remove('active');
+        partBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-part') === 'all'));
+        applyFilters();
+      }));
+
+      // 5. Speech Synthesis (0.9x en-US)
+      let activeSpeak = null;
+      const speakText = (text, btn) => {
+        if (!('speechSynthesis' in window)) return;
+        const same = activeSpeak === btn && window.speechSynthesis.speaking;
+        window.speechSynthesis.cancel();
+        if (activeSpeak) activeSpeak.classList.remove('speaking');
+        if (same) { activeSpeak = null; return; }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.rate = 0.9;
+        btn.classList.add('speaking'); activeSpeak = btn;
+        u.onend = u.onerror = () => { btn.classList.remove('speaking'); if (activeSpeak === btn) activeSpeak = null; };
+        window.speechSynthesis.speak(u);
+      };
+      document.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.getAttribute('data-speak'), btn));
+      });
+
+      // 6. Native Audio Speed Control
+      const lessonAudio = document.getElementById('lessonAudio');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+      if (lessonAudio) {
+        speedBtns.forEach(btn => btn.addEventListener('click', () => {
+          lessonAudio.playbackRate = parseFloat(btn.getAttribute('data-speed'));
+          speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+        }));
+      }
+
+      // 7. Interactive Quiz + Keyboard (1-4 & Up/Down) + Post-answer Speech
+      const quizCards = Array.from(document.querySelectorAll('.quiz-card'));
+      let kbIdx = 0;
+      const setKbActive = (idx, scroll) => {
+        if (!quizCards.length) return;
+        kbIdx = Math.max(0, Math.min(quizCards.length - 1, idx));
+        quizCards.forEach((c, i) => c.classList.toggle('is-kb-active', i === kbIdx));
+        if (scroll) quizCards[kbIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      const answerQuiz = (card, optIdx) => {
+        const ans = card.getAttribute('data-ans');
+        const expEl = card.querySelector('.quiz-exp');
+        const statusEl = card.querySelector('[data-status]');
+        const speakBtn = card.querySelector('[data-speak-after]');
+        const btns = card.querySelectorAll('.choice-btn');
+        btns.forEach(b => {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (b.getAttribute('data-opt') === ans) b.classList.add('is-correct');
+        });
+        const ok = String(optIdx) === ans;
+        if (!ok) {
+          const picked = card.querySelector(`.choice-btn[data-opt="${optIdx}"]`);
+          if (picked) picked.classList.add('is-wrong');
+        }
+        statusEl.textContent = ok ? '◎ 正解' : '✕ 不正解';
+        statusEl.className = 'rate-pill ' + (ok ? 'pink' : 'blue');
+        expEl.textContent = (ok ? '' : '【もう一度確認】') + card.getAttribute('data-exp');
+        expEl.classList.add('show');
+        if (speakBtn) {
+          speakBtn.disabled = false;
+          speakBtn.onclick = () => speakText(card.getAttribute('data-full'), speakBtn);
+        }
+      };
+
+      quizCards.forEach((card, idx) => {
+        card.addEventListener('click', () => setKbActive(idx, false));
+        card.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            answerQuiz(card, btn.getAttribute('data-opt'));
+            if (idx + 1 < quizCards.length) setKbActive(idx + 1, false);
+          });
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const quizVisible = quizCards.some(c => !c.classList.contains('hidden-by-filter'));
+        if (!quizVisible) return;
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const opt = parseInt(e.key, 10) - 1;
+          answerQuiz(quizCards[kbIdx], opt);
+          if (kbIdx + 1 < quizCards.length) setKbActive(kbIdx + 1, true);
+        } else if (e.key === 'ArrowDown') {
+          if (document.querySelector('.quiz-card.is-kb-active')) {
+            e.preventDefault(); setKbActive(kbIdx + 1, true);
+          }
+        } else if (e.key === 'ArrowUp') {
+          if (document.querySelector('.quiz-card.is-kb-active')) {
+            e.preventDefault(); setKbActive(kbIdx - 1, true);
+          }
+        }
+      });
+
+      // 8. English Word Drag -> Weblio Dictionary Popup
+      const dictPopup = document.getElementById('dictPopup');
+      document.addEventListener('mouseup', () => {
+        const sel = window.getSelection();
+        const text = sel ? sel.toString().trim() : '';
+        if (/^[A-Za-z][A-Za-z'-]{1,28}$/.test(text)) {
+          const rect = sel.getRangeAt(0).getBoundingClientRect();
+          dictPopup.href = 'https://ejje.weblio.jp/content/' + encodeURIComponent(text);
+          dictPopup.textContent = `📖「${text}」を Weblio で検索 ↗`;
+          dictPopup.style.display = 'inline-flex';
+          dictPopup.style.left = Math.min(window.innerWidth - 220, Math.max(12, rect.left)) + 'px';
+          dictPopup.style.top = Math.max(12, rect.top - 40) + 'px';
+        } else {
+          dictPopup.style.display = 'none';
+        }
+      });
+      document.addEventListener('mousedown', (e) => {
+        if (e.target !== dictPopup) dictPopup.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>
